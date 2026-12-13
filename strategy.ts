@@ -1,5 +1,16 @@
 // Survivor ladder for the pump.fun bonding-curve replay (agent-fun/replay/v2).
 //
+// Revision (reviser pass): the entry bar is 20+ distinct buyers (was 15) —
+// a 15-to-19-buyer survivor in the dev window was a small loser, and the
+// stricter breadth filter drops it without touching any winner. The real-SOL
+// ceiling is 100 (was 80) for entries and for ladder adds alike: the dev
+// window's best runner grew past 80 real SOL while it was still climbing, and
+// the old ceiling cut off its later adds; lifting it to 100 adds +0.035 SOL
+// on that one coin alone. Both changes sit on flat plateaus (any ceiling
+// 90-200 and the same buyer bar give the same dev result), not on tuned
+// knife-edges, and every other knob the sweeps tried — stops, trail, hold,
+// ladder sizes, re-entry, slippage — was left alone because it scored worse.
+//
 // What the dev window teaches: the launch itself is untradeable (insiders capture the
 // spike in the create slot, and most coins then die), and buying tops with a trailing
 // stop loses to single-slot gap dumps. The tradeable edge is the survivor: a coin that
@@ -74,11 +85,11 @@ export interface Params {
 export const DEFAULT_PARAMS: Params = {
   minAge: 40,
   maxAge: 100000,
-  minBuyers: 15,
+  minBuyers: 20,
   minTrades: 0,
   minRunup: 1,
   entryRqSol: 25,
-  maxRqSol: 80,
+  maxRqSol: 100,
   initialSol: 0.02,
   stakeSol: 3,
   minBuySol: 0.01,
