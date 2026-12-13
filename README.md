@@ -12,7 +12,7 @@ The dev window teaches that the launch itself is untradeable — insiders captur
 spike in the create slot, most coins then die, and buying momentum tops loses to
 single-slot gap dumps that no trailing stop can catch. The tradeable edge is the
 **survivor**: a coin still alive and growing 40+ slots after creation, holding real SOL
-(rq >= 25) with broad buying (15+ distinct buyers). Those coins contain nearly all of
+(rq >= 25) with broad buying (20+ distinct buyers). Those coins contain nearly all of
 the slow completions (the 14.7x runs).
 
 - **Probe:** enter a survivor with 0.02 SOL, so a loser costs almost nothing.
@@ -26,13 +26,13 @@ the slow completions (the 14.7x runs).
 
 ## Results (kit dev window, local sim)
 
-- Net PnL: **+1.695 SOL** on 10 SOL, byte-identical across two runs
-- Mean across 4 failed-tx keys: +1.692 SOL (worst +1.691); +0.912 SOL even without the
-  single best round trip; +0.223 SOL without the best two. The bot is deterministic —
+- Net PnL: **+1.736 SOL** on 10 SOL, byte-identical across two runs
+- Mean across 4 failed-tx keys: +1.733 SOL (worst +1.732); +0.918 SOL even without the
+  single best round trip; +0.229 SOL without the best two. The bot is deterministic —
   a pure function of the batches fed in, with no clock, randomness or I/O — so the
   two graded executions agree exactly.
 - Max drawdown: 0.093 (guardrail <= 0.50)
-- 300 fills, 97 coins, 146 round trips, 13 winners
+- 299 fills, 96 coins, 145 round trips, 13 winners
 
 ## Layout
 
